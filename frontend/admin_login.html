@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kisan AI AgroCare | Admin Login</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            agro: {
+              50: "#f0fdf4",
+              100: "#dcfce7",
+              500: "#22c55e",
+              600: "#16a34a",
+              700: "#15803d",
+              800: "#166534",
+              900: "#14532d"
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+
+      background-image:
+        linear-gradient(
+          rgba(8, 45, 25, 0.72),
+          rgba(8, 45, 25, 0.72)
+        ),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1950&q=80");
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .input-focus:focus {
+      outline: none;
+      border-color: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.10);
+    }
+
+    .login-button {
+      transition: all 0.2s ease;
+    }
+
+    .login-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.25);
+    }
+
+    .login-button:active {
+      transform: scale(0.98);
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.35);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+
+<body class="min-h-screen flex items-center justify-center px-5 py-10">
+
+  <!-- Main Container -->
+  <div class="w-full max-w-5xl">
+
+    <div class="grid md:grid-cols-2 overflow-hidden rounded-[32px] shadow-2xl">
+
+      <!-- LEFT BRANDING PANEL -->
+      <div class="hidden md:flex relative bg-green-900/90 text-white p-10 flex-col justify-between">
+
+        <!-- Decorative circles -->
+        <div class="absolute -top-20 -left-20 w-60 h-60 rounded-full bg-green-500/10"></div>
+
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-green-400/10"></div>
+
+
+        <!-- Logo -->
+        <div class="relative z-10">
+
+          <div class="flex items-center gap-3">
+
+            <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-3xl">
+              🌾
+            </div>
+
+            <div>
+              <h1 class="text-xl font-bold">
+                Kisan AI
+              </h1>
+
+              <p class="text-sm text-green-200">
+                AgroCare
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Main Message -->
+        <div class="relative z-10">
+
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded-full px-4 py-2 text-sm mb-6">
+
+            <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+
+            AI Powered Agriculture Platform
+
+          </div>
+
+
+          <h2 class="text-4xl font-bold leading-tight">
+
+            Smarter Farming.
+            <br>
+
+            Healthier Crops.
+
+          </h2>
+
+
+          <p class="mt-5 text-green-100 leading-7 max-w-md">
+
+            Manage the Kisan AI AgroCare platform and help farmers
+            get intelligent crop guidance and disease diagnosis.
+
+          </p>
+
+
+          <!-- Features -->
+          <div class="mt-8 space-y-4">
+
+            <div class="flex items-center gap-3">
+
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                🩺
+              </div>
+
+              <div>
+                <p class="font-semibold">
+                  Text-Based Plant Doctor
+                </p>
+
+                <p class="text-xs text-green-200">
+                  Kannada • Telugu • English
+                </p>
+              </div>
+
+            </div>
+
+
+            <div class="flex items-center gap-3">
+
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                📸
+              </div>
+
+              <div>
+                <p class="font-semibold">
+                  Crop Disease Diagnosis
+                </p>
+
+                <p class="text-xs text-green-200">
+                  AI-powered crop image analysis
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="relative z-10 text-sm text-green-200">
+
+          Better Guidance • Healthier Crops • Higher Yield
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT LOGIN PANEL -->
+      <div class="glass-card p-7 sm:p-10">
+
+        <!-- Mobile Logo -->
+        <div class="md:hidden flex items-center justify-center mb-8">
+
+          <div class="text-center">
+
+            <div class="mx-auto w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center text-3xl">
+              🌾
+            </div>
+
+            <h1 class="mt-3 text-xl font-bold text-green-800">
+              Kisan AI AgroCare
+            </h1>
+
+            <p class="text-sm text-gray-500">
+              Agriculture Intelligence Platform
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Login Header -->
+        <div class="mb-8">
+
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 text-green-700 text-xs font-semibold">
+
+            🔐 Secure Admin Access
+
+          </div>
+
+
+          <h2 class="mt-5 text-3xl font-bold text-gray-900">
+
+            Welcome Back
+
+          </h2>
+
+
+          <p class="mt-2 text-gray-500">
+
+            Sign in to manage Kisan AI AgroCare.
+
+          </p>
+
+        </div>
+
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="loginAdmin(event)">
+
+          <!-- Username -->
+          <div class="mb-5">
+
+            <label
+              for="username"
+              class="block text-sm font-semibold text-gray-700 mb-2"
+            >
+              Username
+            </label>
+
+
+            <div class="relative">
+
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                👤
+              </span>
+
+
+              <input
+                id="username"
+                type="text"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+                class="input-focus w-full rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-4 text-gray-800 transition"
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- Password -->
+          <div class="mb-6">
+
+            <label
+              for="password"
+              class="block text-sm font-semibold text-gray-700 mb-2"
+            >
+              Password
+            </label>
+
+
+            <div class="relative">
+
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                🔒
+              </span>
+
+
+              <input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+                class="input-focus w-full rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-12 text-gray-800 transition"
+              />
+
+
+              <!-- Show Password -->
+              <button
+                type="button"
+                onclick="togglePassword()"
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl hover:bg-gray-200 flex items-center justify-center text-gray-500"
+                aria-label="Show password"
+              >
+
+                <span id="eyeIcon">
+                  👁️
+                </span>
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- Error Message -->
+          <div
+            id="msg"
+            class="hidden mb-5 rounded-2xl bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-600"
+          >
+          </div>
+
+
+          <!-- Login Button -->
+          <button
+            id="loginButton"
+            type="submit"
+            class="login-button w-full rounded-2xl bg-green-600 hover:bg-green-700 text-white py-4 font-semibold flex items-center justify-center gap-3"
+          >
+
+            <span id="buttonText">
+              Login to Admin Panel
+            </span>
+
+            <span id="buttonSpinner" class="spinner hidden"></span>
+
+          </button>
+
+        </form>
+
+
+        <!-- Security Note -->
+        <div class="mt-7 rounded-2xl bg-green-50 border border-green-100 p-4">
+
+          <div class="flex gap-3">
+
+            <div class="text-lg">
+              🛡️
+            </div>
+
+            <div>
+
+              <p class="text-sm font-semibold text-green-800">
+                Secure Access
+              </p>
+
+              <p class="mt-1 text-xs leading-5 text-green-700">
+                This area is restricted to authorized Kisan AI AgroCare administrators.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="mt-8 text-center">
+
+          <p class="text-xs text-gray-400">
+            © 2026 Kisan AI AgroCare
+          </p>
+
+          <p class="mt-1 text-xs text-gray-400">
+            Smart Agriculture • AI • Innovation
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    // ==========================================
+    // PASSWORD VISIBILITY
+    // ==========================================
+
+    function togglePassword() {
+
+      const password =
+        document.getElementById("password");
+
+      const eyeIcon =
+        document.getElementById("eyeIcon");
+
+
+      if (password.type === "password") {
+
+        password.type = "text";
+
+        eyeIcon.innerText = "🙈";
+
+      } else {
+
+        password.type = "password";
+
+        eyeIcon.innerText = "👁️";
+
+      }
+
+    }
+
+
+    // ==========================================
+    // ADMIN LOGIN
+    // ==========================================
+
+    async function loginAdmin(event) {
+
+      event.preventDefault();
+
+
+      const username =
+        document.getElementById("username").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      const msg =
+        document.getElementById("msg");
+
+      const loginButton =
+        document.getElementById("loginButton");
+
+      const buttonText =
+        document.getElementById("buttonText");
+
+      const buttonSpinner =
+        document.getElementById("buttonSpinner");
+
+
+      // Clear previous error
+      msg.classList.add("hidden");
+      msg.innerText = "";
+
+
+      // Loading state
+      loginButton.disabled = true;
+
+      loginButton.classList.add("opacity-80");
+
+      buttonText.innerText = "Signing in...";
+
+      buttonSpinner.classList.remove("hidden");
+
+
+      try {
+
+        const res = await fetch("/admin/login", {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          credentials: "include",
+
+          body: JSON.stringify({
+            username,
+            password
+          })
+
+        });
+
+
+        const data = await res.json();
+
+
+        if (data.success) {
+
+          window.location.href = "/admin";
+
+        } else {
+
+          showError(data.error || "Invalid username or password.");
+
+        }
+
+      } catch (error) {
+
+        console.error(error);
+
+        showError(
+          "Unable to connect to the server. Please try again."
+        );
+
+      } finally {
+
+        loginButton.disabled = false;
+
+        loginButton.classList.remove("opacity-80");
+
+        buttonText.innerText = "Login to Admin Panel";
+
+        buttonSpinner.classList.add("hidden");
+
+      }
+
+    }
+
+
+    // ==========================================
+    // ERROR MESSAGE
+    // ==========================================
+
+    function showError(message) {
+
+      const msg =
+        document.getElementById("msg");
+
+      msg.innerText = message;
+
+      msg.classList.remove("hidden");
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Kisan AI AgroCare | Admin Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ================================
+       TAILWIND CONFIG
+  ================================= -->
+
+  <script>
+
+    tailwind.config = {
+
+      theme: {
+
+        extend: {
+
+          colors: {
+
+            agro: {
+
+              50: "#f0fdf4",
+              100: "#dcfce7",
+              200: "#bbf7d0",
+              500: "#22c55e",
+              600: "#16a34a",
+              700: "#15803d",
+              800: "#166534",
+              900: "#14532d"
+
+            }
+
+          }
+
+        }
+
+      }
+
+    };
+
+  </script>
+
+
+  <!-- ================================
+       SESSION CHECK
+  ================================= -->
+
+  <script>
+
+    fetch("/admin/check", {
+      credentials: "include"
+    })
+
+      .then(res => res.json())
+
+      .then(data => {
+
+        if (!data.logged) {
+
+          window.location.href = "admin_login.html";
+
+        }
+
+      })
+
+      .catch(() => {
+
+        window.location.href = "admin_login.html";
+
+      });
+
+  </script>
+
+
+  <!-- ================================
+       CUSTOM CSS
+  ================================= -->
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+
+    body {
+
+      margin: 0;
+
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+      background:
+
+        linear-gradient(
+          rgba(240, 253, 244, 0.94),
+          rgba(240, 253, 244, 0.94)
+        ),
+
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1950&q=80");
+
+      background-size: cover;
+
+      background-position: center;
+
+      background-attachment: fixed;
+
+    }
+
+
+    .sidebar {
+
+      background:
+        linear-gradient(
+          180deg,
+          #14532d,
+          #166534
+        );
+
+    }
+
+
+    .glass {
+
+      background:
+        rgba(255, 255, 255, 0.92);
+
+      backdrop-filter: blur(15px);
+
+      -webkit-backdrop-filter: blur(15px);
+
+    }
+
+
+    .stat-card {
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    }
+
+
+    .stat-card:hover {
+
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 15px 35px
+        rgba(0, 0, 0, 0.08);
+
+    }
+
+
+    .nav-item {
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+    }
+
+
+    .nav-item:hover {
+
+      background:
+        rgba(255, 255, 255, 0.10);
+
+      transform: translateX(3px);
+
+    }
+
+
+    .table-row {
+
+      transition:
+        background 0.2s ease;
+
+    }
+
+
+    .table-row:hover {
+
+      background:
+        #f0fdf4;
+
+    }
+
+
+    .mobile-sidebar {
+
+      transform:
+        translateX(-100%);
+
+      transition:
+        transform 0.3s ease;
+
+    }
+
+
+    .mobile-sidebar.open {
+
+      transform:
+        translateX(0);
+
+    }
+
+  </style>
+
+</head>
+
+
+<body class="min-h-screen">
+
+
+  <!-- ======================================
+       MOBILE OVERLAY
+  ======================================= -->
+
+  <div
+    id="sidebarOverlay"
+    onclick="toggleSidebar()"
+    class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"
+  ></div>
+
+
+  <!-- ======================================
+       SIDEBAR
+  ======================================= -->
+
+  <aside
+    id="sidebar"
+    class="sidebar mobile-sidebar fixed left-0 top-0 z-50 flex h-screen w-72 flex-col text-white lg:translate-x-0"
+  >
+
+    <!-- Logo -->
+
+    <div class="flex items-center gap-3 border-b border-white/10 p-6">
+
+      <div
+        class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-2xl"
+      >
+        🌾
+      </div>
+
+      <div>
+
+        <h1 class="text-lg font-bold">
+          Kisan AI
+        </h1>
+
+        <p class="text-sm text-green-200">
+          AgroCare
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <nav class="flex-1 p-4">
+
+      <p
+        class="mb-3 px-4 text-xs font-semibold uppercase tracking-wider text-green-300"
+      >
+        Main Menu
+      </p>
+
+
+      <a
+        href="#overview"
+        class="nav-item mb-2 flex items-center gap-3 rounded-xl bg-white/15 px-4 py-3 font-medium"
+      >
+
+        <span>🏠</span>
+
+        Dashboard
+
+      </a>
+
+
+      <a
+        href="#chats"
+        class="nav-item mb-2 flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-green-100"
+      >
+
+        <span>💬</span>
+
+        History
+
+      </a>
+
+
+      <a
+        href="#farmers"
+        class="nav-item mb-2 flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-green-100"
+      >
+
+        <span>👨‍🌾</span>
+
+        Users
+
+      </a>
+
+      <a
+        href="#database"
+        class="nav-item mb-2 flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-green-100"
+      >
+
+        <span>🗄️</span>
+
+        Database Information
+
+      </a>
+
+
+      <p
+        class="mb-3 mt-8 px-4 text-xs font-semibold uppercase tracking-wider text-green-300"
+      >
+        Management
+      </p>
+
+
+      <a
+        href="#knowledge"
+        class="nav-item mb-2 flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-green-100"
+      >
+
+        <span>📚</span>
+
+        Knowledge Base
+
+      </a>
+
+
+      <a
+        href="#settings"
+        class="nav-item mb-2 flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-green-100"
+      >
+
+        <span>⚙️</span>
+
+        Settings
+
+      </a>
+
+    </nav>
+
+
+    <!-- Admin Profile -->
+
+    <div class="border-t border-white/10 p-4">
+
+      <div class="mb-4 flex items-center gap-3">
+
+        <div
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10"
+        >
+          👤
+        </div>
+
+        <div>
+
+          <p class="text-sm font-semibold">
+            {{ admin_username }}
+          </p>
+
+          <p class="text-xs text-green-200">
+            System Admin
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <button
+        onclick="logout()"
+        class="flex w-full items-center justify-center gap-2 rounded-xl bg-red-500/90 px-4 py-3 text-sm font-semibold hover:bg-red-600"
+      >
+
+        🚪 Logout
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- ======================================
+       MAIN CONTENT
+  ======================================= -->
+
+  <main class="min-h-screen lg:ml-72">
+
+
+    <!-- ==================================
+         TOP BAR
+    =================================== -->
+
+    <header
+      class="glass sticky top-0 z-30 flex items-center justify-between border-b border-green-100 px-5 py-4 shadow-sm lg:px-8"
+    >
+
+      <div class="flex items-center gap-3">
+
+        <!-- Mobile Menu -->
+
+        <button
+          onclick="toggleSidebar()"
+          class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-700 lg:hidden"
+        >
+
+          ☰
+
+        </button>
+
+
+        <div>
+
+          <p class="text-xs text-gray-500">
+            Kisan AI AgroCare
+          </p>
+
+          <h2 class="text-lg font-bold text-gray-900">
+            Admin Dashboard
+          </h2>
+
+        </div>
+
+      </div>
+
+
+      <!-- Right Side -->
+
+      <div class="flex items-center gap-3">
+
+        <button
+          class="hidden h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-700 sm:flex"
+        >
+          🔔
+        </button>
+
+
+        <div
+          class="hidden items-center gap-2 rounded-xl bg-green-50 px-3 py-2 sm:flex"
+        >
+
+          <span class="h-2 w-2 rounded-full bg-green-500"></span>
+
+          <span class="text-sm font-medium text-green-700">
+            System Online
+          </span>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- ==================================
+         DASHBOARD CONTENT
+    =================================== -->
+
+    <div class="p-5 lg:p-8">
+
+
+      <!-- Welcome -->
+
+      <section id="overview" class="mb-8">
+
+        <p class="text-sm font-medium text-green-600">
+          Welcome back 👋
+        </p>
+
+        <h1 class="mt-1 text-3xl font-bold text-gray-900">
+          Agriculture Overview
+        </h1>
+
+        <p class="mt-2 text-sm text-gray-500">
+          Monitor AI conversations and agriculture activity.
+        </p>
+
+      </section>
+
+
+      <!-- ==================================
+           ANALYTICS CARDS
+      =================================== -->
+
+      <section
+        class="mb-8 grid grid-cols-1 gap-5 md:grid-cols-3"
+      >
+
+
+        <!-- Total Chats -->
+
+        <div
+          class="stat-card glass rounded-3xl border border-white p-6 shadow-sm"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <div>
+
+              <p class="text-sm font-medium text-gray-500">
+                Total AI Chats
+              </p>
+
+              <p
+                id="totalChats"
+                class="mt-3 text-3xl font-bold text-gray-900"
+              >
+                0
+              </p>
+
+              <p class="mt-2 text-xs text-green-600">
+                💬 Farmer conversations
+              </p>
+
+            </div>
+
+
+            <div
+              class="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-2xl"
+            >
+              💬
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Top Crop -->
+
+        <div
+          class="stat-card glass rounded-3xl border border-white p-6 shadow-sm"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <div>
+
+              <p class="text-sm font-medium text-gray-500">
+                Most Asked Crop
+              </p>
+
+              <p
+                id="topCrop"
+                class="mt-3 text-3xl font-bold text-gray-900"
+              >
+                -
+              </p>
+
+              <p class="mt-2 text-xs text-green-600">
+                🌾 Highest farmer interest
+              </p>
+
+            </div>
+
+
+            <div
+              class="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-2xl"
+            >
+              🌾
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Top Issue -->
+
+        <div
+          class="stat-card glass rounded-3xl border border-white p-6 shadow-sm"
+        >
+
+          <div class="flex items-start justify-between">
+
+            <div>
+
+              <p class="text-sm font-medium text-gray-500">
+                Common Issue
+              </p>
+
+              <p
+                id="topIssue"
+                class="mt-3 text-2xl font-bold text-gray-900"
+              >
+                -
+              </p>
+
+              <p class="mt-2 text-xs text-orange-600">
+                ⚠️ Frequently reported
+              </p>
+
+            </div>
+
+
+            <div
+              class="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-2xl"
+            >
+              ⚠️
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==================================
+           QUICK ACTIONS
+      =================================== -->
+
+      <section class="mb-8">
+
+        <div class="mb-4">
+
+          <h2 class="text-xl font-bold text-gray-900">
+            Quick Actions
+          </h2>
+
+        </div>
+
+
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+
+
+          <button
+            onclick="scrollToChats()"
+            class="rounded-2xl bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+
+            <div class="mb-3 text-2xl">
+              💬
+            </div>
+
+            <p class="font-semibold text-gray-900">
+              View Chats
+            </p>
+
+            <p class="mt-1 text-xs text-gray-500">
+              Review AI conversations
+            </p>
+
+          </button>
+
+
+          <button
+            onclick="scrollToChats()"
+            class="rounded-2xl bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+
+            <div class="mb-3 text-2xl">
+              📷
+            </div>
+
+            <p class="font-semibold text-gray-900">
+              Diagnoses
+            </p>
+
+            <p class="mt-1 text-xs text-gray-500">
+              Crop disease reports
+            </p>
+
+          </button>
+
+
+          <button
+            onclick="scrollToUsers()"
+            class="rounded-2xl bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+
+            <div class="mb-3 text-2xl">
+              👨‍🌾
+            </div>
+
+            <p class="font-semibold text-gray-900">
+              Registered Users
+            </p>
+
+            <p class="mt-1 text-xs text-gray-500">
+              Manage farmer data
+            </p>
+
+          </button>
+
+
+          <button
+            class="rounded-2xl bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+
+            <div class="mb-3 text-2xl">
+              📚
+            </div>
+
+            <p class="font-semibold text-gray-900">
+              Knowledge
+            </p>
+
+            <p class="mt-1 text-xs text-gray-500">
+              Manage AI knowledge
+            </p>
+
+          </button>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- ==================================
+           CHAT TABLE
+      =================================== -->
+
+      <section id="chats">
+
+        <div
+          class="glass overflow-hidden rounded-3xl border border-white shadow-sm"
+        >
+
+
+          <!-- Table Header -->
+
+          <div
+            class="flex flex-col gap-3 border-b border-gray-100 p-6 sm:flex-row sm:items-center sm:justify-between"
+          >
+
+            <div>
+
+              <h2 class="text-xl font-bold text-gray-900">
+                Recent AI Conversations
+              </h2>
+
+              <p class="mt-1 text-sm text-gray-500">
+                Latest questions asked by farmers.
+              </p>
+
+            </div>
+
+
+            <button
+              onclick="loadChats()"
+              class="rounded-xl bg-green-50 px-4 py-2 text-sm font-semibold text-green-700 hover:bg-green-100"
+            >
+
+              🔄 Refresh
+
+            </button>
+
+          </div>
+
+
+          <!-- Table -->
+
+          <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[700px]">
+
+              <thead>
+
+                <tr
+                  class="border-b border-green-100 bg-green-50 text-left"
+                >
+
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">
+                    ID
+                  </th>
+
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">
+                    Farmer
+                  </th>
+
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">
+                    Date
+                  </th>
+
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">
+                    Farmer Message
+                  </th>
+
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">
+                    AI Response
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody id="chatTable">
+
+                <!-- Data inserted using JavaScript -->
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+
+          <!-- Empty State -->
+
+          <div
+            id="emptyState"
+            class="hidden p-12 text-center"
+          >
+
+            <div class="text-4xl">
+              💬
+            </div>
+
+            <h3 class="mt-4 font-bold text-gray-900">
+              No conversations found
+            </h3>
+
+            <p class="mt-2 text-sm text-gray-500">
+              Farmer conversations will appear here.
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </section>
+
+      <section id="farmers" class="mt-8">
+        <div class="glass overflow-hidden rounded-3xl border border-white shadow-sm">
+          <div class="flex items-center justify-between border-b border-gray-100 p-6">
+            <div>
+              <h2 class="text-xl font-bold text-gray-900">Registered Users</h2>
+              <p class="mt-1 text-sm text-gray-500">Farmer accounts and conversation totals.</p>
+            </div>
+            <button
+              onclick="loadUsers()"
+              class="rounded-xl bg-green-50 px-4 py-2 text-sm font-semibold text-green-700 hover:bg-green-100"
+            >Refresh</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px]">
+              <thead>
+                <tr class="border-b border-green-100 bg-green-50 text-left">
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">ID</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">Username</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">Registered</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">Chats</th>
+                </tr>
+              </thead>
+              <tbody id="userTable"></tbody>
+            </table>
+          </div>
+          <p id="usersMessage" class="hidden p-6 text-sm text-gray-500"></p>
+        </div>
+      </section>
+
+      <section id="knowledge" class="mt-8">
+        <div class="glass overflow-hidden rounded-3xl border border-white shadow-sm">
+          <div class="border-b border-gray-100 p-6">
+            <h2 class="text-xl font-bold text-gray-900">Verified Knowledge Base</h2>
+            <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
+              Ingest authorized agricultural documents or add a source passage. New records remain inactive until an administrator reviews and verifies them.
+            </p>
+          </div>
+
+          <form id="retrievalDiagnosticsForm" class="grid gap-4 border-b border-gray-100 bg-green-50/50 p-6 md:grid-cols-[1fr_auto]">
+            <label class="block text-sm font-medium text-gray-700">
+              Diagnose a retrieval query
+              <input name="question" maxlength="1500" required class="mt-1 w-full rounded-xl border border-gray-200 bg-white px-4 py-3" placeholder="Why are my tomato leaves turning yellow?">
+            </label>
+            <button type="submit" class="self-end rounded-xl bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800">Inspect retrieval</button>
+            <div id="retrievalDiagnosticsResult" class="hidden space-y-3 text-sm leading-6 text-gray-700 md:col-span-2" role="status"></div>
+          </form>
+
+          <form id="documentForm" class="grid gap-5 border-b border-gray-100 p-6 md:grid-cols-2">
+            <label class="block text-sm font-medium text-gray-700 md:col-span-2">
+              Agricultural document (PDF or UTF-8 .txt, max 10 MB)
+              <input name="document" type="file" accept=".pdf,.txt,application/pdf,text/plain" required class="mt-1 w-full rounded-xl border border-gray-200 bg-white px-4 py-3">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Publication title
+              <input name="source_title" maxlength="500" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="Required unless the PDF contains title metadata">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Author(s) (if stated in source)
+              <input name="authors" maxlength="1000" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Publisher / organization (if stated)
+              <input name="publisher" maxlength="255" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Publication year (if stated)
+              <input name="publication_year" type="number" min="1000" max="9999" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Source URL (optional)
+              <input name="source_url" type="url" maxlength="1000" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="https://...">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Crop (optional)
+              <input name="crop_name" maxlength="120" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Topic (optional)
+              <input name="topic" maxlength="255" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Document language
+              <select name="language_code" class="mt-1 w-full rounded-xl border border-gray-200 bg-white px-4 py-3">
+                <option value="en">English</option>
+                <option value="kn">Kannada</option>
+                <option value="te">Telugu</option>
+              </select>
+            </label>
+            <p class="text-sm leading-6 text-amber-800 md:col-span-2">
+              Only upload documents you are authorized to use. PDFs must contain selectable text; scanned-image OCR is not enabled. The file is divided into page-aware evidence chunks and indexed for keyword and semantic retrieval. Verify the actual publication before activating it.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 md:col-span-2">
+              <button id="documentSubmit" type="submit" class="rounded-xl bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800">Ingest as pending review</button>
+              <button type="button" onclick="loadDocuments()" class="rounded-xl bg-green-50 px-5 py-3 text-sm font-semibold text-green-700 hover:bg-green-100">Refresh documents</button>
+              <span id="documentFormMessage" role="status" class="text-sm text-gray-600"></span>
+            </div>
+          </form>
+
+          <div class="border-b border-gray-100 p-6">
+            <h3 class="font-bold text-gray-900">Ingested documents</h3>
+            <p class="mt-1 text-sm text-gray-500">Document chunks are searchable only after verification.</p>
+            <div id="documentRecords" class="mt-4 space-y-4"></div>
+            <p id="documentListMessage" class="hidden mt-4 text-sm text-gray-500"></p>
+          </div>
+
+          <form id="knowledgeForm" class="grid gap-5 p-6 md:grid-cols-2">
+            <label class="block text-sm font-medium text-gray-700">
+              Crop (optional)
+              <input name="crop_name" maxlength="120" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="Rice">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Topic
+              <input name="topic" maxlength="255" required class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="Disease symptoms, irrigation, soil...">
+            </label>
+            <label class="block text-sm font-medium text-gray-700 md:col-span-2">
+              Search keywords (optional)
+              <input name="keywords" maxlength="5000" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="Common names, symptoms, alternate terms">
+            </label>
+            <label class="block text-sm font-medium text-gray-700 md:col-span-2">
+              Evidence text
+              <textarea name="content" maxlength="12000" rows="6" required class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="Enter an accurate passage or summary supported by this source. Preserve technical terms and quantities."></textarea>
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Source title
+              <input name="source_title" maxlength="500" required class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="Exact publication or advisory title">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Author(s) (optional)
+              <input name="authors" maxlength="1000" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Publisher / organization
+              <input name="publisher" maxlength="255" required class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="ICAR, agricultural university, government agency">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Publication year (optional)
+              <input name="publication_year" type="number" min="1000" max="9999" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="2025">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Page number (optional)
+              <input name="page_number" type="number" min="1" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="Page containing the evidence">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Source URL (optional)
+              <input name="source_url" type="url" maxlength="1000" class="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3" placeholder="https://...">
+            </label>
+            <label class="block text-sm font-medium text-gray-700">
+              Evidence language
+              <select name="language_code" class="mt-1 w-full rounded-xl border border-gray-200 bg-white px-4 py-3">
+                <option value="en">English</option>
+                <option value="kn">Kannada</option>
+                <option value="te">Telugu</option>
+              </select>
+            </label>
+            <p class="self-center text-sm text-amber-800 md:col-span-2">
+              Please verify the original publication and evidence before marking a record verified. The system does not verify sources automatically.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 md:col-span-2">
+              <button id="knowledgeSubmit" type="submit" class="rounded-xl bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800">Add unverified record</button>
+              <button type="button" onclick="loadKnowledge()" class="rounded-xl bg-green-50 px-5 py-3 text-sm font-semibold text-green-700 hover:bg-green-100">Refresh records</button>
+              <span id="knowledgeFormMessage" role="status" class="text-sm text-gray-600"></span>
+            </div>
+          </form>
+
+          <div class="border-t border-gray-100 p-6">
+            <div class="mb-4">
+              <h3 class="font-bold text-gray-900">Source records</h3>
+              <p class="mt-1 text-sm text-gray-500">Only verified records can support chatbot answers.</p>
+            </div>
+            <div id="knowledgeRecords" class="space-y-4"></div>
+            <p id="knowledgeListMessage" class="hidden text-sm text-gray-500"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="database" class="mt-8">
+        <div class="glass overflow-hidden rounded-3xl border border-white shadow-sm">
+          <div class="flex items-center justify-between border-b border-gray-100 p-6">
+            <div>
+              <h2 class="text-xl font-bold text-gray-900">Database Information</h2>
+              <p class="mt-1 text-sm text-gray-500">Connection health and table summary. No credentials are shown.</p>
+            </div>
+            <button
+              onclick="loadDatabaseInfo()"
+              class="rounded-xl bg-green-50 px-4 py-2 text-sm font-semibold text-green-700 hover:bg-green-100"
+            >Refresh</button>
+          </div>
+          <div id="databaseSummary" class="grid gap-3 p-6 text-sm text-gray-700 sm:grid-cols-2"></div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[420px]">
+              <thead>
+                <tr class="border-b border-green-100 bg-green-50 text-left">
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">Table</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-green-800">Approximate rows</th>
+                </tr>
+              </thead>
+              <tbody id="databaseTable"></tbody>
+            </table>
+          </div>
+          <p id="databaseMessage" class="hidden p-6 text-sm text-gray-500"></p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+
+      <footer class="py-8 text-center">
+
+        <p class="text-xs text-gray-400">
+          Kisan AI AgroCare 🌾
+        </p>
+
+        <p class="mt-1 text-xs text-gray-400">
+          Smart Agriculture • AI • Innovation
+        </p>
+
+      </footer>
+
+
+    </div>
+
+  </main>
+
+
+  <!-- ======================================
+       JAVASCRIPT
+  ======================================= -->
+
+  <script>
+
+
+    // =====================================
+    // LOAD STATISTICS
+    // =====================================
+
+    async function loadStats() {
+
+      try {
+
+        const res = await fetch(
+          "/admin/stats",
+          {
+            credentials: "include"
+          }
+        );
+
+
+        if (res.status === 401) {
+
+          window.location.href =
+            "admin_login.html";
+
+          return;
+
+        }
+
+
+        const data =
+          await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || "Statistics are unavailable.");
+        }
+
+        document.getElementById(
+          "totalChats"
+        ).innerText =
+          data.total_chats ?? 0;
+
+
+        document.getElementById(
+          "topCrop"
+        ).innerText =
+          data.top_crop ?? "-";
+
+
+        document.getElementById(
+          "topIssue"
+        ).innerText =
+          data.top_issue ?? "-";
+
+
+      } catch (error) {
+
+        console.error(
+          "Stats loading error:",
+          error
+        );
+
+      }
+
+    }
+
+
+
+    // =====================================
+    // LOAD CHAT DATA
+    // =====================================
+
+    async function loadChats() {
+
+      const table =
+        document.getElementById(
+          "chatTable"
+        );
+
+      const emptyState =
+        document.getElementById(
+          "emptyState"
+        );
+
+
+      try {
+
+        const res = await fetch(
+          "/admin/chats",
+          {
+            credentials: "include"
+          }
+        );
+
+
+        if (res.status === 401) {
+
+          window.location.href =
+            "admin_login.html";
+
+          return;
+
+        }
+
+
+        const data =
+          await res.json();
+
+        if (!res.ok || !Array.isArray(data)) {
+          throw new Error(data.error || "Conversation history is unavailable.");
+        }
+
+        table.innerHTML = "";
+
+
+        if (!data || data.length === 0) {
+
+          emptyState.classList.remove(
+            "hidden"
+          );
+
+          return;
+
+        }
+
+
+        emptyState.classList.add(
+          "hidden"
+        );
+
+
+        data.forEach(chat => {
+
+          const row =
+            document.createElement("tr");
+
+
+          row.className =
+            "table-row border-b border-gray-100";
+
+
+          row.innerHTML = `
+
+            <td class="px-6 py-5 align-top">
+
+              <span
+                class="inline-flex rounded-lg bg-green-50 px-3 py-1 text-xs font-bold text-green-700"
+              >
+                #${escapeHTML(chat.id)}
+              </span>
+
+            </td>
+
+            <td class="px-6 py-5 align-top text-sm text-gray-700">
+              ${escapeHTML(chat.username || "Unregistered/legacy")}
+            </td>
+
+            <td class="px-6 py-5 align-top text-xs text-gray-500">
+              ${escapeHTML(chat.created_at)}
+            </td>
+
+            <td class="max-w-sm px-6 py-5 align-top">
+
+              <p class="text-sm font-medium leading-6 text-gray-800">
+                ${escapeHTML(chat.user_message)}
+              </p>
+
+            </td>
+
+
+            <td class="max-w-lg px-6 py-5 align-top">
+
+              <p class="text-sm leading-6 text-gray-600">
+                ${escapeHTML(chat.bot_reply)}
+              </p>
+
+            </td>
+
+          `;
+
+
+          table.appendChild(row);
+
+        });
+
+
+      } catch (error) {
+
+        console.error(
+          "Chat loading error:",
+          error
+        );
+        emptyState.classList.remove("hidden");
+        emptyState.querySelector("h3").innerText = error.message;
+
+      }
+
+    }
+
+
+    async function loadUsers() {
+      const table = document.getElementById("userTable");
+      const message = document.getElementById("usersMessage");
+      table.innerHTML = "";
+      message.classList.add("hidden");
+
+      try {
+        const response = await fetch("/admin/users", { credentials: "include" });
+        const data = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok || !Array.isArray(data)) {
+          throw new Error(data.error || "User information is unavailable.");
+        }
+        if (data.length === 0) {
+          message.textContent = "No registered users yet.";
+          message.classList.remove("hidden");
+          return;
+        }
+        data.forEach(user => {
+          const row = document.createElement("tr");
+          row.className = "table-row border-b border-gray-100";
+          row.innerHTML = `
+            <td class="px-6 py-4 text-sm text-gray-700">${escapeHTML(user.id)}</td>
+            <td class="px-6 py-4 text-sm font-medium text-gray-800">${escapeHTML(user.username)}</td>
+            <td class="px-6 py-4 text-sm text-gray-600">${escapeHTML(user.created_at)}</td>
+            <td class="px-6 py-4 text-sm text-gray-700">${escapeHTML(user.total_chats)}</td>`;
+          table.appendChild(row);
+        });
+      } catch (error) {
+        console.error("User list loading error:", error);
+        message.textContent = error.message;
+        message.classList.remove("hidden");
+      }
+    }
+
+    async function loadDocuments() {
+      const container = document.getElementById("documentRecords");
+      const message = document.getElementById("documentListMessage");
+      container.replaceChildren();
+      message.classList.add("hidden");
+
+      try {
+        const response = await fetch("/admin/documents", { credentials: "include" });
+        const records = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok || !Array.isArray(records)) {
+          throw new Error(records.error || "Knowledge documents are unavailable.");
+        }
+        if (records.length === 0) {
+          message.textContent = "No documents have been ingested.";
+          message.classList.remove("hidden");
+          return;
+        }
+
+        records.forEach(documentRecord => {
+          const verified = Boolean(documentRecord.is_verified);
+          const card = document.createElement("article");
+          card.className = "rounded-2xl border border-gray-200 bg-white p-5";
+          const title = document.createElement("h4");
+          title.className = "font-bold text-gray-900";
+          title.textContent = documentRecord.source_title || "Untitled source";
+          card.appendChild(title);
+
+          const status = document.createElement("p");
+          status.className = verified
+            ? "mt-2 text-sm font-semibold text-green-700"
+            : "mt-2 text-sm font-semibold text-amber-800";
+          status.textContent = verified
+            ? `Verified by ${documentRecord.verified_by || "administrator"} · searchable`
+            : "Pending review · not searchable";
+          card.appendChild(status);
+
+          const metadata = [
+            `File: ${documentRecord.original_filename || ""}`,
+            documentRecord.authors ? `Author(s): ${documentRecord.authors}` : "",
+            documentRecord.publisher ? `Publisher: ${documentRecord.publisher}` : "",
+            documentRecord.publication_year ? `Year: ${documentRecord.publication_year}` : "",
+            documentRecord.crop_name ? `Crop: ${documentRecord.crop_name}` : "",
+            documentRecord.topic ? `Topic: ${documentRecord.topic}` : "",
+            `Language: ${documentRecord.language_code || "en"}`,
+            `Indexed chunks: ${documentRecord.chunk_count || 0}`,
+          ].filter(Boolean);
+          const details = document.createElement("p");
+          details.className = "mt-2 text-sm leading-6 text-gray-600";
+          details.textContent = metadata.join(" · ");
+          card.appendChild(details);
+
+          if (documentRecord.source_url) {
+            try {
+              const sourceUrl = new URL(documentRecord.source_url);
+              if (sourceUrl.protocol === "http:" || sourceUrl.protocol === "https:") {
+                const link = document.createElement("a");
+                link.className = "mt-2 inline-block break-all text-sm text-green-700 underline";
+                link.href = sourceUrl.href;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = sourceUrl.href;
+                card.appendChild(link);
+              }
+            } catch (error) {
+              console.warn("Ignoring invalid document source URL:", error);
+            }
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "mt-4 flex flex-wrap gap-2";
+          const verificationButton = document.createElement("button");
+          verificationButton.type = "button";
+          verificationButton.className = verified
+            ? "rounded-xl bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800 hover:bg-amber-100"
+            : "rounded-xl bg-green-700 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800";
+          verificationButton.textContent = verified ? "Revoke verification" : "Verify source";
+          verificationButton.addEventListener("click", () => updateDocumentVerification(documentRecord.id, !verified));
+          actions.appendChild(verificationButton);
+
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "rounded-xl bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100";
+          deleteButton.textContent = "Delete document";
+          deleteButton.addEventListener("click", () => deleteKnowledgeDocument(documentRecord.id));
+          actions.appendChild(deleteButton);
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      } catch (error) {
+        console.error("Knowledge document loading error:", error);
+        message.textContent = error.message;
+        message.classList.remove("hidden");
+      }
+    }
+
+
+    document.getElementById("documentForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submit = document.getElementById("documentSubmit");
+      const message = document.getElementById("documentFormMessage");
+      submit.disabled = true;
+      message.textContent = "Extracting and indexing document...";
+
+      try {
+        const response = await fetch("/admin/documents", {
+          method: "POST",
+          credentials: "include",
+          body: new FormData(form),
+        });
+        const result = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(result.error || "The document could not be ingested.");
+        }
+        form.reset();
+        message.textContent = `Indexed ${result.chunks} source chunks. The document is pending verification.`;
+        await loadDocuments();
+      } catch (error) {
+        console.error("Knowledge document ingestion error:", error);
+        message.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+
+    async function updateDocumentVerification(id, isVerified) {
+      const prompt = isVerified
+        ? "Verify this publication and activate its evidence for farmer answers? Check the original source first."
+        : "Revoke verification? This document will no longer be used for answers.";
+      if (!window.confirm(prompt)) {
+        return;
+      }
+      try {
+        const response = await fetch(
+          `/admin/documents/${encodeURIComponent(String(id))}/verification`,
+          {
+            method: "PUT",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ is_verified: isVerified }),
+          }
+        );
+        const result = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(result.error || "Document verification could not be updated.");
+        }
+        await loadDocuments();
+      } catch (error) {
+        console.error("Document verification update error:", error);
+        window.alert(error.message);
+      }
+    }
+
+
+    async function deleteKnowledgeDocument(id) {
+      if (!window.confirm("Delete this document and all its indexed chunks?")) {
+        return;
+      }
+      try {
+        const response = await fetch(
+          `/admin/documents/${encodeURIComponent(String(id))}`,
+          { method: "DELETE", credentials: "include" }
+        );
+        const result = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(result.error || "The document could not be deleted.");
+        }
+        await loadDocuments();
+      } catch (error) {
+        console.error("Knowledge document deletion error:", error);
+        window.alert(error.message);
+      }
+    }
+
+
+    async function loadKnowledge() {
+      const container = document.getElementById("knowledgeRecords");
+      const message = document.getElementById("knowledgeListMessage");
+      container.replaceChildren();
+      message.classList.add("hidden");
+
+      try {
+        const response = await fetch("/admin/knowledge", { credentials: "include" });
+        const records = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok || !Array.isArray(records)) {
+          throw new Error(records.error || "Knowledge records are unavailable.");
+        }
+        if (records.length === 0) {
+          message.textContent = "No source records yet. Add a reviewed publication above.";
+          message.classList.remove("hidden");
+          return;
+        }
+
+        records.forEach(record => {
+          const verified = Boolean(record.is_verified);
+          const card = document.createElement("article");
+          card.className = "rounded-2xl border border-gray-200 bg-white p-5";
+
+          const heading = document.createElement("div");
+          heading.className = "flex flex-wrap items-start justify-between gap-3";
+          const title = document.createElement("h4");
+          title.className = "font-bold text-gray-900";
+          title.textContent = [record.crop_name, record.topic].filter(Boolean).join(" · ") || "Knowledge record";
+          const badge = document.createElement("span");
+          badge.className = verified
+            ? "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
+            : "rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800";
+          badge.textContent = verified ? "Verified · used for answers" : "Pending review · inactive";
+          heading.append(title, badge);
+          card.appendChild(heading);
+
+          const source = document.createElement("p");
+          source.className = "mt-3 text-sm font-medium text-gray-800";
+          source.textContent = `${record.source_title || ""} — ${record.publisher || ""}${record.publication_year ? ` (${record.publication_year})` : ""}`;
+          card.appendChild(source);
+
+          if (record.source_url) {
+            try {
+              const sourceUrl = new URL(record.source_url);
+              if (sourceUrl.protocol === "http:" || sourceUrl.protocol === "https:") {
+                const link = document.createElement("a");
+                link.className = "mt-1 inline-block break-all text-sm text-green-700 underline";
+                link.href = sourceUrl.href;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = sourceUrl.href;
+                card.appendChild(link);
+              }
+            } catch (error) {
+              console.warn("Ignoring invalid knowledge source URL:", error);
+            }
+          }
+
+          const content = document.createElement("p");
+          content.className = "mt-3 whitespace-pre-wrap break-words text-sm leading-6 text-gray-600";
+          content.textContent = record.content || "";
+          card.appendChild(content);
+
+          const details = document.createElement("p");
+          details.className = "mt-3 text-xs text-gray-500";
+          const detailParts = [
+            `Language: ${record.language_code || "en"}`,
+            record.authors ? `Author: ${record.authors}` : "",
+            record.page ? `Page: ${record.page}` : "",
+            record.keywords ? `Keywords: ${record.keywords}` : "",
+            verified && record.verified_by ? `Verified by: ${record.verified_by}` : "",
+            verified && record.verified_at ? `Verified at: ${record.verified_at}` : "",
+          ].filter(Boolean);
+          details.textContent = detailParts.join(" · ");
+          card.appendChild(details);
+
+          const actions = document.createElement("div");
+          actions.className = "mt-4 flex flex-wrap gap-2";
+          const verifyButton = document.createElement("button");
+          verifyButton.type = "button";
+          verifyButton.className = verified
+            ? "rounded-xl bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800 hover:bg-amber-100"
+            : "rounded-xl bg-green-700 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800";
+          verifyButton.textContent = verified ? "Revoke verification" : "Verify source";
+          verifyButton.addEventListener("click", () => updateKnowledgeVerification(record.id, !verified));
+          actions.appendChild(verifyButton);
+
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "rounded-xl bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100";
+          deleteButton.textContent = "Delete record";
+          deleteButton.addEventListener("click", () => deleteKnowledgeRecord(record.id));
+          actions.appendChild(deleteButton);
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      } catch (error) {
+        console.error("Knowledge record loading error:", error);
+        message.textContent = error.message;
+        message.classList.remove("hidden");
+      }
+    }
+
+
+    document.getElementById("retrievalDiagnosticsForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const result = document.getElementById("retrievalDiagnosticsResult");
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      result.replaceChildren();
+      result.classList.remove("hidden");
+
+      try {
+        const response = await fetch("/admin/knowledge/diagnostics", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: new FormData(form).get("question"),
+          }),
+        });
+        const diagnostic = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(diagnostic.error || "Retrieval diagnostics failed.");
+        }
+
+        const counts = diagnostic.verified_source_counts || {};
+        const summary = document.createElement("p");
+        summary.className = "whitespace-pre-wrap";
+        summary.textContent = [
+          `Normalized question: ${diagnostic.normalized_question || ""}`,
+          `Detected crop: ${diagnostic.detected_crop || "none"}`,
+          `Verified records/documents/chunks/embedded chunks: ${counts.manual_records || 0}/${counts.documents || 0}/${counts.document_chunks || 0}/${counts.chunks_with_embeddings || 0}`,
+          `Retrieved passages: ${diagnostic.retrieved_document_count || 0} (candidates scored: ${diagnostic.candidate_count || 0})`,
+          `Similarity threshold: ${diagnostic.similarity_threshold ?? "not applied"}`,
+          `Abstention reason: ${diagnostic.abstention_reason || "none"}`,
+        ].join("\n");
+        result.appendChild(summary);
+
+        (diagnostic.retrieval_results || []).forEach(item => {
+          const passage = document.createElement("article");
+          passage.className = "rounded-xl border border-gray-200 bg-white p-4";
+          const title = document.createElement("h4");
+          title.className = "font-semibold text-gray-900";
+          title.textContent = `${item.source_title || "Untitled source"}${item.page ? ` · page ${item.page}` : ""}`;
+          const score = document.createElement("p");
+          score.className = "mt-1 text-xs text-gray-500";
+          score.textContent = `Semantic: ${item.semantic_score}; relevance: ${item.relevance_score}; keyword matches: ${(item.keyword_matches || []).join(", ") || "none"}; sufficient: ${item.sufficient ? "yes" : "no"}`;
+          const excerpt = document.createElement("p");
+          excerpt.className = "mt-2 whitespace-pre-wrap";
+          excerpt.textContent = item.excerpt || "";
+          passage.append(title, score, excerpt);
+          result.appendChild(passage);
+        });
+      } catch (error) {
+        console.error("Retrieval diagnostics error:", error);
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "text-red-700";
+        errorMessage.textContent = error.message || "Retrieval diagnostics failed.";
+        result.appendChild(errorMessage);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+
+    document.getElementById("knowledgeForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submit = document.getElementById("knowledgeSubmit");
+      const message = document.getElementById("knowledgeFormMessage");
+      const values = Object.fromEntries(new FormData(form).entries());
+      values.publication_year = values.publication_year
+        ? Number(values.publication_year)
+        : null;
+      submit.disabled = true;
+      message.textContent = "Saving unverified record...";
+
+      try {
+        const response = await fetch("/admin/knowledge", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values),
+        });
+        const result = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(result.error || "The knowledge record could not be saved.");
+        }
+        form.reset();
+        message.textContent = "Record saved as pending review; it will not be used until verified.";
+        await loadKnowledge();
+      } catch (error) {
+        console.error("Knowledge record save error:", error);
+        message.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+
+    async function updateKnowledgeVerification(id, isVerified) {
+      const prompt = isVerified
+        ? "Verify this source and activate it for answering farmer questions? Verify the original publication and evidence first."
+        : "Revoke verification? This record will no longer be used for answers.";
+      if (!window.confirm(prompt)) {
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `/admin/knowledge/${encodeURIComponent(String(id))}/verification`,
+          {
+            method: "PUT",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ is_verified: isVerified }),
+          }
+        );
+        const result = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(result.error || "Knowledge verification could not be updated.");
+        }
+        await loadKnowledge();
+      } catch (error) {
+        console.error("Knowledge verification update error:", error);
+        window.alert(error.message);
+      }
+    }
+
+
+    async function deleteKnowledgeRecord(id) {
+      if (!window.confirm("Delete this knowledge record permanently?")) {
+        return;
+      }
+      try {
+        const response = await fetch(
+          `/admin/knowledge/${encodeURIComponent(String(id))}`,
+          { method: "DELETE", credentials: "include" }
+        );
+        const result = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(result.error || "The knowledge record could not be deleted.");
+        }
+        await loadKnowledge();
+      } catch (error) {
+        console.error("Knowledge record deletion error:", error);
+        window.alert(error.message);
+      }
+    }
+
+
+    async function loadDatabaseInfo() {
+      const summary = document.getElementById("databaseSummary");
+      const table = document.getElementById("databaseTable");
+      const message = document.getElementById("databaseMessage");
+      summary.innerHTML = "";
+      table.innerHTML = "";
+      message.classList.add("hidden");
+
+      try {
+        const response = await fetch("/admin/database", { credentials: "include" });
+        const data = await response.json();
+        if (response.status === 401) {
+          window.location.href = "/admin_login.html";
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(data.error || "Database information is unavailable.");
+        }
+        summary.innerHTML = `
+          <p><strong>Connection:</strong> ${data.connected ? "Connected" : "Unavailable"}</p>
+          <p><strong>Database:</strong> ${escapeHTML(data.database_name)}</p>
+          <p><strong>Server version:</strong> ${escapeHTML(data.server_version)}</p>`;
+        data.tables.forEach(item => {
+          const row = document.createElement("tr");
+          row.className = "table-row border-b border-gray-100";
+          row.innerHTML = `
+            <td class="px-6 py-4 text-sm font-medium text-gray-800">${escapeHTML(item.table_name)}</td>
+            <td class="px-6 py-4 text-sm text-gray-700">${escapeHTML(item.approximate_rows)}</td>`;
+          table.appendChild(row);
+        });
+        if (data.tables.length === 0) {
+          message.textContent = "No tables found in the selected database.";
+          message.classList.remove("hidden");
+        }
+      } catch (error) {
+        console.error("Database information loading error:", error);
+        message.textContent = error.message;
+        message.classList.remove("hidden");
+      }
+    }
+
+
+
+    // =====================================
+    // HTML ESCAPE
+    // =====================================
+
+    function escapeHTML(value) {
+
+      if (value === null ||
+          value === undefined) {
+
+        return "";
+
+      }
+
+
+      return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+    }
+
+
+
+    // =====================================
+    // LOGOUT
+    // =====================================
+
+    function logout() {
+
+      fetch(
+        "/admin/logout",
+        {
+          method: "POST",
+          credentials: "include"
+        }
+      )
+
+        .then(() => {
+
+          window.location.href =
+            "admin_login.html";
+
+        })
+
+        .catch(() => {
+
+          window.location.href =
+            "admin_login.html";
+
+        });
+
+    }
+
+
+
+    // =====================================
+    // MOBILE SIDEBAR
+    // =====================================
+
+    function toggleSidebar() {
+
+      const sidebar =
+        document.getElementById(
+          "sidebar"
+        );
+
+      const overlay =
+        document.getElementById(
+          "sidebarOverlay"
+        );
+
+
+      sidebar.classList.toggle(
+        "open"
+      );
+
+
+      overlay.classList.toggle(
+        "hidden"
+      );
+
+    }
+
+
+
+    // =====================================
+    // SCROLL TO CHATS
+    // =====================================
+
+    function scrollToChats() {
+
+      document
+        .getElementById("chats")
+        .scrollIntoView({
+          behavior: "smooth"
+        });
+
+    }
+
+
+    function scrollToUsers() {
+      document
+        .getElementById("farmers")
+        .scrollIntoView({ behavior: "smooth" });
+    }
+
+
+    // =====================================
+    // INITIAL LOAD
+    // =====================================
+
+    loadStats();
+
+    loadChats();
+
+    loadUsers();
+
+    loadDocuments();
+
+    loadKnowledge();
+
+    loadDatabaseInfo();
+
+
+  </script>
+
+</body>
+
+</html>

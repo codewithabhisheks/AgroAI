@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kisan AI - Dashboard</title>
+    <meta name="theme-color" content="#166534">
+    <meta name="description"
+          content="Kisan AI - Your smart agricultural assistant">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --green-dark: #14532d;
+            --green: #15803d;
+            --green-light: #dcfce7;
+            --background: #f5f8f5;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --white: #ffffff;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 13px;
+            background: var(--green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo h2 {
+            color: var(--green-dark);
+            font-size: 22px;
+        }
+
+        .logo span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--green-light);
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .username {
+            font-weight: 600;
+            max-width: 180px;
+            overflow-wrap: anywhere;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 12px;
+            border-radius: 8px;
+        }
+
+        .logout:hover {
+            background: #fef2f2;
+        }
+
+        /* MAIN */
+
+        main {
+            width: 88%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        /* WELCOME PANEL - NO IMAGE */
+
+        .hero {
+            background: linear-gradient(135deg, #14532d, #22c55e);
+            color: white;
+            border-radius: 22px;
+            padding: 44px;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 30px rgba(22, 101, 52, 0.14);
+        }
+
+        .hero h1 {
+            font-size: clamp(25px, 3vw, 35px);
+            line-height: 1.3;
+            margin-bottom: 13px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            line-height: 1.7;
+            font-size: 15px;
+            color: #f0fdf4;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 23px;
+            background: white;
+            color: var(--green-dark);
+            padding: 13px 21px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        /* SECTION TITLES */
+
+        .section-title {
+            font-size: 22px;
+            margin: 34px 0 18px;
+            color: var(--green-dark);
+        }
+
+        /* OVERVIEW CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.035);
+        }
+
+        .stat-icon {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            color: var(--green);
+            overflow-wrap: anywhere;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        /* AI TOOLS */
+
+        .tools {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 18px;
+            padding: 27px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        .tool-icon {
+            width: 53px;
+            height: 53px;
+            flex-shrink: 0;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 18px;
+        }
+
+        .tool-card h3 {
+            color: var(--green-dark);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: 14px;
+        }
+
+        .tool-button {
+            display: inline-block;
+            margin-top: auto;
+            padding-top: 20px;
+            color: var(--green);
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .tool-button:hover {
+            color: var(--green-dark);
+            text-decoration: underline;
+        }
+
+        .tool-button.disabled {
+            color: #9ca3af;
+            cursor: not-allowed;
+            text-decoration: none;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #6b7280;
+            border-radius: 6px;
+            padding: 5px 8px;
+            margin-top: 13px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* RECENT CONVERSATIONS */
+
+        .recent {
+            background: white;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .chat-row {
+            padding: 18px 22px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .chat-row:last-child {
+            border-bottom: none;
+        }
+
+        .chat-title {
+            font-weight: 600;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        .chat-date {
+            color: #9ca3af;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .empty-chat {
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .empty-chat span {
+            display: block;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 55px;
+            padding: 25px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            main {
+                width: 92%;
+            }
+
+            .stats,
+            .tools {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero {
+                padding: 35px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            header {
+                padding: 13px 4%;
+                gap: 8px;
+            }
+
+            .logo {
+                gap: 8px;
+            }
+
+            .logo-icon {
+                width: 37px;
+                height: 37px;
+                font-size: 20px;
+            }
+
+            .logo h2 {
+                font-size: 18px;
+            }
+
+            .logo span {
+                font-size: 10px;
+            }
+
+            .user-area {
+                gap: 7px;
+            }
+
+            .avatar {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+            }
+
+            .username {
+                display: none;
+            }
+
+            .logout {
+                font-size: 12px;
+                padding: 8px 5px;
+            }
+
+            main {
+                width: 92%;
+                margin: 23px auto;
+            }
+
+            .hero {
+                padding: 27px 22px;
+                border-radius: 17px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .stats,
+            .tools {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .stat-card {
+                padding: 21px;
+            }
+
+            .tool-card {
+                padding: 23px;
+            }
+
+            .section-title {
+                font-size: 20px;
+                margin-top: 29px;
+            }
+
+            .chat-row {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+                padding: 17px;
+            }
+
+            .chat-date {
+                white-space: normal;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        a:focus-visible {
+            outline: 3px solid #86efac;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">🌱</div>
+
+        <div>
+            <h2>Kisan AI</h2>
+            <span>Smart Agriculture Assistant</span>
+        </div>
+    </div>
+
+    <div class="user-area">
+        <div class="avatar">
+            {{ username[0]|upper if username else 'U' }}
+        </div>
+
+        <div class="username">
+            {{ username or 'Farmer' }}
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            Logout
+        </a>
+    </div>
+</header>
+
+<main>
+
+    <!-- WELCOME PANEL -->
+
+    <section class="hero">
+        <h1>Welcome back, {{ username or 'Farmer' }}! 👋</h1>
+
+        <p>
+            Your crop doctor is ready to help with
+            crop guidance, farming questions, soil health, irrigation,
+            and more. Let's make farming smarter together.
+        </p>
+
+        <a href="{{ url_for('plant_doctor') }}" class="hero-button">
+            🩺 Open Plant Doctor
+        </a>
+    </section>
+
+    {% if dashboard_error %}
+        <p role="alert" style="margin: 0 0 1.5rem; padding: 1rem; border-radius: 12px; background: #fef2f2; color: #b91c1c;">
+            {{ dashboard_error }}
+        </p>
+    {% endif %}
+
+    <!-- OVERVIEW -->
+
+    <h2 class="section-title">Your Overview</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">💬</div>
+            <h3>{{ total_chats|default(0, true) }}</h3>
+            <p>Total Conversations</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🌾</div>
+            <h3>AI</h3>
+            <p>Smart Farming Assistant</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📷</div>
+            <h3>24/7</h3>
+            <p>Crop Support Available</p>
+        </div>
+
+    </section>
+
+    <!-- KISAN AI TOOLS -->
+
+    <h2 class="section-title">Kisan AI Tools</h2>
+
+    <section class="tools">
+
+        <!-- FARMING CHAT -->
+
+        <article class="tool-card">
+            <div class="tool-icon">🤖</div>
+
+            <h3>AI Farming Chat</h3>
+
+            <p>
+                Ask questions about crops, soil, fertilizers,
+                irrigation, pests, and farming practices.
+            </p>
+
+            <a href="{{ url_for('plant_doctor') }}"
+               class="tool-button">
+                Ask Plant Doctor →
+            </a>
+        </article>
+
+        <!-- CROP DISEASE DIAGNOSIS -->
+
+        <article class="tool-card">
+            <div class="tool-icon">📷</div>
+
+            <h3>Crop Disease Diagnosis</h3>
+
+            <p>
+                Get help investigating possible plant diseases
+                using crop images and AI assistance.
+            </p>
+
+            <a href="{{ url_for('plant_doctor') }}"
+               class="tool-button">
+                Diagnose Crop →
+            </a>
+        </article>
+
+    </section>
+
+    <!-- RECENT CONVERSATIONS -->
+
+    <h2 class="section-title">Recent Conversations</h2>
+
+    <section class="recent">
+
+        {% if recent_chats %}
+
+            {% for chat in recent_chats %}
+
+                <div class="chat-row">
+                    <div class="chat-title">
+                        {{ chat.title or chat.message or 'Farming Conversation' }}
+                    </div>
+
+                    <div class="chat-date">
+                        {{ chat.created_at or '' }}
+                    </div>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-chat">
+                <span>🌱</span>
+                <p>No conversations yet.</p>
+                <p>Start your first AI farming conversation!</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Kisan AI · Smart Technology for Better Farming 🌾
+</footer>
+
+</body>
+</html>

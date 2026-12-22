@@ -1,0 +1,7 @@
+﻿KisanAI Internal Upload Test
+
+This is a temporary test document used only to verify the agricultural document upload and indexing pipeline. It is not an approved agricultural publication and must not be used as verified farmer guidance.
+
+Crop: Wheat
+Topic: Document upload testing
+Test content: Wheat is used here only as sample text to test text extraction, chunk creation, embedding generation, and database storage.
